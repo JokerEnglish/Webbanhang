@@ -1,0 +1,50 @@
+@model IEnumerable<Webbanhang.Models.Product>
+@using Microsoft.AspNetCore.Identity
+@using Webbanhang.Models
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Sản phẩm</h2>
+    </div>
+
+    <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+        @foreach (var item in Model)
+        {
+            <div class="col mb-5">
+                <div class="card gap-3" style="width: 18rem">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height: 300px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 300px;">
+                            <span class="text-white">Không có ảnh</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="text-muted small">@item.Category?.Name</p>
+                        <div class="d-flex">
+                            <span>Giá: </span>
+                            <p class="mx-2 fw-bold text-danger">@item.Price.ToString("#,##0") Vnđ</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Display" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-eye me-1"></i>Xem chi tiết
+                            </a>
+                            <a asp-controller="ShoppingCart" asp-action="AddToCart" asp-route-productId="@item.Id" asp-route-quantity="1" class="btn btn-outline-dark btn-sm">
+                                <i class="bi-cart-fill me-1"></i>Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

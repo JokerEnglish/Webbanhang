@@ -1,0 +1,47 @@
+﻿@model Webbanhang.Models.Product
+
+@{
+    ViewData["Title"] = "Chi Tiết Sản Phẩm";
+}
+
+<div class="container mt-4">
+    <h2>Chi Tiết Sản Phẩm</h2>
+    <h3 class="text-muted mb-4">@Model.Name</h3>
+
+    <div class="row">
+        <div class="col-md-4 text-center">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid shadow-sm" style="max-height: 400px;" />
+            }
+            else
+            {
+                <div class="p-5 bg-light border">Không có ảnh</div>
+            }
+        </div>
+
+        <div class="col-md-8">
+            <table class="table table-borderless">
+                <tbody>
+                    <tr>
+                        <td style="width: 150px;"><strong>Giá:</strong></td>
+                        <td>@string.Format("{0:N2}đ", Model.Price)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mô tả:</strong></td>
+                        <td>@Model.Description</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loại:</strong></td>
+                        <td>@Model.Category?.Name</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary px-4 me-2">Chỉnh Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary px-4">Quay lại Danh sách</a>
+    </div>
+</div>

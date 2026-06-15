@@ -1,0 +1,42 @@
+﻿@page
+@model Webbanhang.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center" style="margin-top: 50px;">
+    <div class="col-md-4 card p-4 shadow-sm">
+        <section>
+            <form method="post">
+                <h3 class="text-center mb-4 fw-bold text-success">ĐĂNG NHẬP</h3>
+
+                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Input.Email" class="form-label">Email</label>
+                    <input asp-for="Input.Email" class="form-control" placeholder="Nhập email..." />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Input.Password" class="form-label">Mật khẩu</label>
+                    <input asp-for="Input.Password" class="form-control" placeholder="Nhập mật khẩu..." />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input class="form-check-input" asp-for="Input.RememberMe" />
+                    <label class="form-check-label" asp-for="Input.RememberMe">
+                        Ghi nhớ đăng nhập
+                    </label>
+                </div>
+
+                <button type="submit" class="w-100 btn btn-success btn-lg mb-3">Đăng nhập</button>
+
+                <div class="text-center">
+                    <p class="mb-0">Chưa có tài khoản? <a asp-page="/Account/Register" class="text-decoration-none">Đăng ký mới</a></p>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>

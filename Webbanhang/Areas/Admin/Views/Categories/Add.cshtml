@@ -1,0 +1,22 @@
+﻿@model Webbanhang.Models.Category
+
+@{
+    ViewData["Title"] = "Thêm danh mục mới";
+}
+
+<div class="container mt-4">
+    <h2>Add Category</h2>
+
+    <form asp-action="Add" method="post">
+        <div class="form-group mb-3">
+            <label asp-for="Name" class="control-label">Tên danh mục</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Add</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Quay lại danh sách</a>
+        </div>
+    </form>
+</div>

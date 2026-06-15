@@ -1,0 +1,32 @@
+﻿@model Webbanhang.Models.Category
+
+@{
+    ViewData["Title"] = "Chi tiết danh mục";
+}
+
+<div class="container mt-4">
+    <h2>Chi Tiết Danh Mục</h2>
+    <h3 class="text-muted mb-4">@Model.Name</h3>
+
+    <div class="row">
+        <div class="col-md-6">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th style="width: 200px;" class="table-light">Mã danh mục (Id):</th>
+                        <td>@Model.Id</td>
+                    </tr>
+                    <tr>
+                        <th class="table-light">Tên danh mục:</th>
+                        <td><strong>@Model.Name</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary px-4 me-2">Chỉnh Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary px-4">Quay lại Danh sách</a>
+    </div>
+</div>
